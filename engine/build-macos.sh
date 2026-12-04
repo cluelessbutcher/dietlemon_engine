@@ -1,11 +1,10 @@
-
-    set -euo pipefail
+set -euo pipefail
 
 mkdir -p ../bin
 
 VULKAN="/usr/local"
 MOLTENVK="/usr/local"
-GLFW="/usr/local/opt/glfw"
+GLFW="/usr/local"
 HEADERS="$HOME/VulkanSDK/1.4.363.1/macOS/include"
 
 C_FILES=$(find src -type f -name "*.c")
