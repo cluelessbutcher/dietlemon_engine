@@ -7,7 +7,7 @@ typedef struct event_context {
     int64_t i64[2];
     uint64_t u64[2];
     double f64[2];
-    int32_t i32[4];
+    int32_t int32_t[4];
     uint32_t u32[4];
     float f32[4];
     int16_t i16[8];

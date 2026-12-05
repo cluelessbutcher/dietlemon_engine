@@ -68,3 +68,11 @@ STATIC_ASSERT(sizeof(double) == 8, "Expected double to be 8 bytes");
 #endif
 
 #define DCLAMP(value, min, max) (value <= min) ? min : (value >= masx) ? max : value;
+
+#ifdef _MSC_VER
+#define DINLINE __forceinline
+#deifne DNOINLINE __declspec(noinline)
+#else
+#define DINLINE static inline
+#define DNOINLINE
+#endif
