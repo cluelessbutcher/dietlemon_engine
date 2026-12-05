@@ -240,7 +240,6 @@ static void swapchain_create_internal(vulkan_context* context, uint32_t width, u
 
 static void swapchain_destroy_internal(vulkan_context* context, vulkan_swapchain* swapchain) {
     VK_CHECK(vkDeviceWaitIdle(context->device.logical_device));
-
     vulkan_image_destroy(context, &swapchain->depth_attachment);
 
     if (swapchain->views) {

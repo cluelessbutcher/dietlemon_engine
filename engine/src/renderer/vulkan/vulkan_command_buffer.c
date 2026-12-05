@@ -47,7 +47,7 @@ void vulkan_command_buffer_update_submitted(vulkan_command_buffer* command_buffe
     command_buffer->state = COMMAND_BUFFER_STATE_SUBMITTED;
 }
 
-void vulkan_command_buffer_reset(vulkan_command_buffer* command_buffer) {
+void vulkan_commnad_buffer_reset(vulkan_command_buffer* command_buffer) {
     command_buffer->state = COMMAND_BUFFER_STATE_READY;
 }
 

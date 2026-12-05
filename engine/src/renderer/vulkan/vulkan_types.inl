@@ -110,6 +110,9 @@ typedef struct vulkan_context {
     uint32_t framebuffer_width;
     uint32_t framebuffer_height;
 
+    uint64_t framebuffer_size_generation;
+    uint64_t framebuffer_size_last_generation;
+
     VkInstance instance;
     VkAllocationCallbacks* allocator;
     VkSurfaceKHR surface;
@@ -134,6 +137,8 @@ typedef struct vulkan_context {
 
     uint32_t image_index;
     uint32_t current_frame;
+
+    bool recreating_swapchain;
 
     int32_t (*find_memory_index)(uint32_t type_filter, uint32_t property_flags);
 
