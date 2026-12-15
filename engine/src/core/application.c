@@ -5,6 +5,8 @@
 
 #include "platform/platform.h"
 #include "core/dmemory.h"
+#include "core/event.h"
+#include "core/input.h"
 
 typedef struct application_state {
     game* game_inst;
@@ -28,6 +30,7 @@ b8 application_create(game* game_inst) {
     app_state.game_inst = game_inst;
 
     initialize_logging();
+    input_initialize();
 
     DFATAL("A test message: %f", 3.14f);
     DERROR("A test message: %f", 3.14f);
@@ -38,6 +41,11 @@ b8 application_create(game* game_inst) {
 
     app_state.is_running = true;
     app_state.is_suspended = false;
+
+    if (!event_initialize()) {
+        DERROR("Event system failed initialization. Application cannot continue");
+        return false;
+    }
 
     if (!platform_startup(&app_state.platform, game_inst->app_config.name, game_inst->app_config.start_pos_x, game_inst->app_config.start_pos_y, game_inst->app_config.start_width, game_inst->app_config.start_height)) {
         return false;
@@ -75,10 +83,16 @@ b8 application_run() {
                 app_state.is_running = false;
                 break;
             }
+
+            input_update(0);
         }
     }
 
     app_state.is_running = false;
+
+    event_shutdown();
+    input_shutdown();
+    
     platform_shutdown(&app_state.platform);
     return true;
 }

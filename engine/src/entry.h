@@ -22,7 +22,7 @@ int main(void) {
     }
 
     if (!application_create(&game_inst)) {
-        DINFO("Application failed to create");
+        DFATAL("Application failed to create");
         return 1;
     }
     
