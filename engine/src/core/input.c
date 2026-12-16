@@ -40,7 +40,7 @@ void input_update(f64 delta_time) {
     }
 
     dcopy_memory(&state.keyboard_previous, &state.keyboard_current, sizeof(keyboard_state));
-    dcopy_memory(&state.keyboard_previous, &state.mouse_current, sizeof(mouse_state));
+    dcopy_memory(&state.mouse_previous, &state.mouse_current, sizeof(mouse_state));
 }
 
 void input_process_key(keys key, b8 pressed) {
@@ -53,7 +53,7 @@ void input_process_key(keys key, b8 pressed) {
     }
 }
 
-void input_process_buttons(buttons button, b8 pressed) {
+void input_process_button(buttons button, b8 pressed) {
     if (state.mouse_current.buttons[button] != pressed) {
         state.mouse_current.buttons[button] = pressed;
 
@@ -92,6 +92,21 @@ b8 input_is_key_up(keys key) {
     if (!initialized) {
         return true;
     }
+    return state.keyboard_current.keys[key] == false;
+}
+
+b8 input_was_key_down(keys key) {
+    if (!initialized) {
+        return false;
+    }
+
+    return state.keyboard_previous.keys[key] == true;
+}
+
+b8 input_was_key_up(keys key) {
+    if (!initialized) {
+        return true;
+    }
     return state.keyboard_previous.keys[key] == false;
 }
 
@@ -100,6 +115,16 @@ b8 input_is_button_up(buttons button) {
         return true;
     }
     return state.mouse_current.buttons[button] == false;
+}
+
+b8 input_is_button_down(buttons button) {
+    if (!initialized) return false;
+    return state.mouse_previous.buttons[button] == true;
+}
+
+b8 input_was_button_up(buttons button) {
+    if (!initialized) return true;
+    return state.mouse_previous.buttons[button] == false;
 }
 
 b8 input_was_button_down(buttons button) {

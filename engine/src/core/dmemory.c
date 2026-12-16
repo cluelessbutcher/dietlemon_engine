@@ -1,6 +1,7 @@
 #include "dmemory.h"
 
 #include "core/logger.h"
+#include "core/dstring.h"
 #include "platform/platform.h"
 
 #include <string.h>
@@ -106,6 +107,6 @@ char* get_memory_usage_str() {
         offset += length;
     }
 
-    char* out_string = strdup(buffer);
+    char* out_string = string_duplicate(buffer);
     return out_string;
 }
