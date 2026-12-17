@@ -1,0 +1,1 @@
+-std=gnu11 -O2 -pipe -flto=auto -Wall -Wstrict-prototypes -Wno-unused-result -DPOSIX -D_GNU_SOURCE  -lncurses
