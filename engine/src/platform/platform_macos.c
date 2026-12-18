@@ -132,6 +132,17 @@ void platform_sleep(u64 ms) {
     nanosleep(&ts, 0);
 }
 
+void platform_get_required_extension_names(const char*** names_darray) {
+    u32 count = 0;
+    const char** extensions = glfwGetRequiredInstanceExtensions(&count);
+    for (u32 i = 0; i < count; ++i) {
+        if (strings_equal(extensions[i], "VK_KHR_surface")) {
+            continue;
+        }
+        darray_push(*names_darray, extensions[i]);
+    }
+}
+
 static void platform_error_callback(int error, const char* description) {
     platform_console_write_error(description, 0);
 }
