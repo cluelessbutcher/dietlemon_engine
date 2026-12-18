@@ -2,6 +2,7 @@
 
 #include "vulkan_types.inl"
 #include "vulkan_platform.h"
+#include "vulkan_device.h"
 
 #include "core/logger.h"
 #include "core/dstring.h"
@@ -107,6 +108,18 @@ b8 vulkan_renderer_backend_initialize(renderer_backend* backend, const char* app
     VK_CHECK(func(context.instance, &debug_create_info, context.allocator, &context.debug_messenger));
     DDEBUG("Vulkan debugger created");
 #endif
+
+    DDEBUG("Creating Vulkan Surface");
+    if (!platform_create_vulkan_surface(plat_state, &context)) {
+        DERROR("Failed to create platform surface");
+        return false;
+    }
+    DDEBUG("Vulkan surface created");
+
+    if (!vulkan_device_create(&context)) {
+        DERROR("Failed to craete device");
+        return false;
+    }
 
     DINFO("Vulkan renderer initialized successfully");
     return true;

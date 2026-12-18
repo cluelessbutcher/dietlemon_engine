@@ -7,6 +7,7 @@
 #include "core/input.h"
 #include "core/dstring.h"
 #include "core/logger.h"
+#include "renderer/vulkan/vulkan_types.inl"
 
 #include <vulkan/vulkan.h>
 
@@ -141,6 +142,18 @@ void platform_get_required_extension_names(const char*** names_darray) {
         }
         darray_push(*names_darray, extensions[i]);
     }
+}
+
+b8 platform_create_vulkan_surface(platform_state* plat_state, vulkan_context* context) {
+    internal_state* state = (internal_state*)plat_state->internal_state;
+
+    VkResult result = glfwCreateWindowSurface(context->instance, state->glfw_window, 0, &context->surface);
+    if (result != VK_SUCCESS) {
+        DFATAL("Vulkan surface creation failed");
+        return false;
+    }
+
+    return true;
 }
 
 static void platform_error_callback(int error, const char* description) {
